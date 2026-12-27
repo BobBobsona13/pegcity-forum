@@ -1,0 +1,7 @@
+<?php defined('TOWN') || exit ?>
+<?php /* One shared thing in a list. $plain: on the page of its maker, who does not need to be named. */
+$plain ??= false; $needles ??= []; $text = fn (string $s) => $needles ? Town\Town\Finds::marked($s, $needles) : e($s); [$word] = thing_kind($t); $gets = app()->can('things.get', $t['shelf']); ?>
+<li class="file"><?= thing_pic($t) ?><div><h3><a href="<?= e(url(thing_path($t))) ?>"><?= $text($t['title']) ?></a><span class="num"><?= e($t['number']) ?></span><?php if (!empty($t['shown'])): ?><span class="tag"><?= ico('window') ?>Featured</span><?php endif ?></h3><p><?= $text($t['line']) ?></p></div>
+  <div class="kind"><?php if (!$plain): ?><b><?= who($t['by'], $t['name']) ?></b><?php endif ?><?= $t['link'] !== '' ? 'Link' : e($word) . ', ' . e(Town\Town\Photos::size($t['size'])) ?></div>
+  <div class="rate num"><?php if ($t['rated']): ?><?= ico('star') ?><span class="hide">Rated </span><?= mean($t) ?><?php endif ?></div>
+  <?php if ($gets): ?><a class="btn plain get num" href="<?= e(url("/resource/$t[id]/get")) ?>"<?= $t['link'] !== '' ? ' target="_blank" rel="nofollow ugc noopener"' : '' ?> aria-label="<?= $t['link'] !== '' ? 'Open' : 'Download' ?> <?= e($t['title']) ?>, <?= e($t['link'] !== '' ? many($t['got'], 'visit', 'visits') : many($t['got'], 'download', 'downloads')) ?>"><?= ico($t['link'] !== '' ? 'open' : 'down') ?><span><?= number_format($t['got']) ?></span></a><?php else: ?><span class="get num bare"><?= ico('down') ?><?= number_format($t['got']) ?></span><?php endif ?></li>

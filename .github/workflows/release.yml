@@ -1,0 +1,28 @@
+name: Release
+
+# Push a tag like v0.1.b7 to build the zips and attach them to a GitHub release.
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build zips and publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          grep -qF "define('TOWN', '$version')" engine/index.php
+          php .github/build.php
+          # release notes: this version's section of the changelog
+          awk -v h="## $version" '{ sub(/\r$/, "") } $0 == h { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          gh release create "$GITHUB_REF_NAME" "dist/pegcity-$version.zip" "dist/pegcity-$version-update.zip" --verify-tag --title "PegCity $version" --notes-file "$RUNNER_TEMP/notes.md"

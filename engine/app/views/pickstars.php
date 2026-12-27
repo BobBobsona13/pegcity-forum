@@ -1,0 +1,3 @@
+<?php defined('TOWN') || exit ?>
+<?php $words = [1 => 'Bad', 2 => 'Poor', 3 => 'OK', 4 => 'Good', 5 => 'Great']; $bad ??= ''; ?>
+<fieldset class="pickstars"<?= $bad ? ' aria-describedby="stars-bad"' : '' ?>><legend>Your rating</legend><div><?php foreach ($words as $i => $w): ?><label title="<?= $w ?>"><input type="radio" name="stars" value="<?= $i ?>" required<?= $i === $on ? ' checked' : '' ?>><?= ico('star') ?><span><?= many($i, 'star', 'stars') ?>. <?= $w ?></span></label><?php endforeach ?></div><?php if ($bad): ?><p class="bad" id="stars-bad"><?= ico('warn') ?><?= e($bad) ?></p><?php endif ?></fieldset>

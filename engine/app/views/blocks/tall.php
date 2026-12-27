@@ -1,0 +1,5 @@
+<?php defined('TOWN') || exit ?>
+<?php /* The most liked posts. Their houses stand on the deck, the best one is the tallest. */ $most = $list[0]['likes']; ?>
+<section<?= $tag ?> class="talls"><div class="over"><div class="sec"><h2><?= e($title) ?></h2></div>
+<nav class="houses" aria-hidden="true"><?php foreach ($list as $p): $f = $p['likes'] >= $most * .75 ? 4 : ($p['likes'] >= $most * .4 ? 3 : 2); $h = "h-{$p['by']['house']}-$f"; ?><a class="f<?= $f ?>" href="<?= e(url("/post/$p[id]")) ?>" tabindex="-1"><?= pic("$h-lit", "$h-n-lit", 'width="170" height="520" loading="lazy" alt=""') ?></a><?php endforeach ?></nav></div>
+<div class="quay"><div class="face"><ol><?php foreach ($list as $p): ?><li><b class="num" title="<?= e(many($p['likes'], 'like', 'likes')) ?>"><?= ico('heart') ?><?= number_format($p['likes']) ?><span class="hide"> <?= $p['likes'] === 1 ? 'like' : 'likes' ?></span></b><div><p><a href="<?= e(url("/post/$p[id]")) ?>"><?= e(app()->markup->plain($p['body'], 120) ?: 'Picture or quote') ?></a></p><span><?= who($p['by'], $p['name']) ?> in <?= e($p['title']) ?></span></div></li><?php endforeach ?></ol></div></div></section>

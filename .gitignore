@@ -1,0 +1,6 @@
+node_modules/
+/dist/
+/engine/config*.php
+/engine/data/*
+!/engine/data/.htaccess
+/engine/app/files.json

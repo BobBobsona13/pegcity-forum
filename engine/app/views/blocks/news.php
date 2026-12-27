@@ -1,0 +1,3 @@
+<?php defined('TOWN') || exit ?>
+<section<?= $tag ?> class="news"><div class="sec"><h2><?= e($title) ?></h2><a class="more" href="<?= e(url('/news')) ?>">All news</a></div>
+<div class="quay"><div class="face"><ul><?php foreach ($list as $i => $t): ?><li><?php if (!$i && $t['pic']): ?><a class="shot" href="<?= e(url(topic_path($t))) ?>" tabindex="-1" aria-hidden="true"><?= print_img($t['pic'], $w > 3 ? '(max-width: 1100px) 96vw, 640px' : '(max-width: 1100px) 96vw, 604px') ?></a><?php endif ?><?= day($t['when'], false) ?><h3><a href="<?= e(url(topic_path($t))) ?>"><?= e($t['title']) ?></a></h3><?php if ($x = app()->news->says($t, $i ? 90 : 240)): ?><p><?= e($x) ?></p><?php endif ?></li><?php endforeach ?></ul></div></div></section>
